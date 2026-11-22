@@ -245,12 +245,6 @@ value = SubResource("BBVariant_yng6a")
 custom_name = "Another enemy nearby"
 children = [SubResource("BTCondition_kxsal"), SubResource("BTAction_38stn"), SubResource("BTAction_i0pjc"), SubResource("BTCheckVar_yng6a"), SubResource("BTCheckVar_bfd7x"), SubResource("BTSetVar_pd318")]
 
-[sub_resource type="BTAction" id="BTAction_r5v5v"]
-custom_name = "Find distance to current target"
-script = ExtResource("2_wvqa1")
-to_var = &"target"
-output_var = &"distance_to_target"
-
 [sub_resource type="BBVariant" id="BBVariant_7ba52"]
 saved_value = null
 resource_name = "<null>"
@@ -259,6 +253,12 @@ resource_name = "<null>"
 variable = &"target"
 check_type = 5
 value = SubResource("BBVariant_7ba52")
+
+[sub_resource type="BTAction" id="BTAction_r5v5v"]
+custom_name = "Find distance to current target"
+script = ExtResource("2_wvqa1")
+to_var = &"target"
+output_var = &"distance_to_target"
 
 [sub_resource type="BBVariant" id="BBVariant_r5v5v"]
 type = 2
@@ -295,7 +295,7 @@ max_steps = SubResource("BBVariant_cojwa")
 
 [sub_resource type="BTSequence" id="BTSequence_a2bvn"]
 custom_name = "Chase target"
-children = [SubResource("BTAction_r5v5v"), SubResource("BTCheckVar_oooq5"), SubResource("BTCheckVar_i0pjc"), SubResource("BTCheckTrigger_u3iaj"), SubResource("BTAction_xvwg3")]
+children = [SubResource("BTCheckVar_oooq5"), SubResource("BTAction_r5v5v"), SubResource("BTCheckVar_i0pjc"), SubResource("BTCheckTrigger_u3iaj"), SubResource("BTAction_xvwg3")]
 
 [sub_resource type="BBVariant" id="BBVariant_pd318"]
 saved_value = null

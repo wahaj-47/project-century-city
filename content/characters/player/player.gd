@@ -24,7 +24,3 @@ func _ready() -> void:
 	taking_turn_state.add_transition(interacting_state, idle_state, &'interaction_failed') # Interacting -> Idle
 
 	super._ready()
-
-func initialize(config: CharacterConfig) -> void:
-	crosshair.map = config.map
-	super.initialize(config)

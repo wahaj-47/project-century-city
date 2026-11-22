@@ -63,7 +63,13 @@ func end_turn(turn_budget):
 
 func initialize(config: CharacterConfig) -> void:
 	state_machine.blackboard.set_var("map", config.map)
+
 	state_machine.initialize(self)
+	
+	# Setting the shared_blackboard to be the parent
+	# It is instantiated in main.gd and passed down to all pawns via character_config
+	state_machine.blackboard.set_parent(config.blackboard)
+
 	state_machine.set_active(true)
 
 

@@ -9,16 +9,13 @@
 [ext_resource type="Script" uid="uid://cpp3x4qgicuak" path="res://content/characters/player/states/idle.gd" id="5_ixbpm"]
 [ext_resource type="PackedScene" uid="uid://cm242mtwksxk2" path="res://systems/targeting/crosshair/crosshair.tscn" id="7_0sp7v"]
 [ext_resource type="Script" uid="uid://1vdrn56o5e7c" path="res://content/characters/player/states/interacting.gd" id="7_dirf7"]
+[ext_resource type="Resource" uid="uid://bms2qe5gqqbrw" path="res://systems/targeting/target_query/game_cursor_query.tres" id="7_g4aoi"]
+[ext_resource type="Texture2D" uid="uid://bg3b42f3engcj" path="res://content/assets/textures/t_tile_highlight.png" id="8_v3l1c"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="9_jyhv1"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_0sp7v"]
 [ext_resource type="Script" uid="uid://d0hfki4nhfrjc" path="res://addons/target_query/ray_query.gd" id="10_7gqvg"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_aei7y"]
-var/path/name = &"path"
-var/path/type = 36
-var/path/value = PackedVector3Array()
-var/path/hint = 0
-var/path/hint_string = ""
 var/interaction_target/name = &"interaction_target"
 var/interaction_target/type = 24
 var/interaction_target/hint = 0
@@ -26,6 +23,7 @@ var/interaction_target/hint_string = ""
 
 [sub_resource type="Resource" id="Resource_aei7y"]
 script = ExtResource("10_7gqvg")
+relative_to_owner = false
 collision_mask = 2
 collide_with_bodies = false
 collide_with_areas = true
@@ -33,6 +31,7 @@ metadata/_custom_type_script = "uid://d0hfki4nhfrjc"
 
 [sub_resource type="Resource" id="Resource_bfd7x"]
 script = ExtResource("10_7gqvg")
+relative_to_owner = false
 metadata/_custom_type_script = "uid://d0hfki4nhfrjc"
 
 [sub_resource type="Resource" id="Resource_7gqvg"]
@@ -48,7 +47,7 @@ animation_library = ExtResource("3_sa3aw")
 offset = Vector2(0, -4)
 texture = ExtResource("4_pplru")
 hframes = 12
-frame = 3
+frame = 7
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1851674912]
 libraries/ = ExtResource("3_sa3aw")
@@ -62,14 +61,21 @@ script = ExtResource("4_5dc8e")
 
 [node name="Idle" type="LimboState" parent="StateMachine/TakingTurn" index="0" unique_id=1787902812 node_paths=PackedStringArray("character_movement_component", "crosshair")]
 script = ExtResource("5_ixbpm")
+target_query = ExtResource("7_g4aoi")
 character_movement_component = NodePath("../../../CharacterMovementComponent")
 crosshair = NodePath("Crosshair")
 
 [node name="Crosshair" parent="StateMachine/TakingTurn/Idle" index="0" unique_id=1721606465 instance=ExtResource("7_0sp7v")]
+unique_name_in_owner = true
 
-[node name="Moving" type="LimboState" parent="StateMachine/TakingTurn" index="1" unique_id=1210772350 node_paths=PackedStringArray("character_movement_component")]
+[node name="Trail" type="Decal" parent="StateMachine/TakingTurn/Idle/Crosshair" index="0" unique_id=1656241355]
+visible = false
+size = Vector3(0.9, 0.5, 0.9)
+texture_albedo = ExtResource("8_v3l1c")
+cull_mask = 1048573
+
+[node name="Moving" type="LimboState" parent="StateMachine/TakingTurn" index="1" unique_id=1210772350]
 script = ExtResource("5_c6leb")
-character_movement_component = NodePath("../../../CharacterMovementComponent")
 
 [node name="Interacting" type="LimboState" parent="StateMachine/TakingTurn" index="2" unique_id=782402771 node_paths=PackedStringArray("interaction_ability_component")]
 script = ExtResource("7_dirf7")

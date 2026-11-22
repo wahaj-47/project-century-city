@@ -10,4 +10,3 @@ func _enter() -> void:
 
 func _exit() -> void:
 	if interaction_handler != null: interaction_handler.enabled = false
-

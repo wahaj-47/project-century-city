@@ -8,7 +8,7 @@ var _step: int = 1;
 func _enter() -> void:
 	_actor = agent as Character
 	_step = 1
-	_path = blackboard.get_var("path")
+	_path = blackboard.get_var("player_path")
 
 	if _path.size() < 1:
 		push_error("Path is empty.")

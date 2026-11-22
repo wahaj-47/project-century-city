@@ -113,7 +113,7 @@ node_connections = [&"output", 0, &"Slot", &"Slot", 0, &"Locomotion", &"Slot", 1
 margin = 0.0
 height = 2.5
 
-[sub_resource type="BlackboardPlan" id="BlackboardPlan_o6sry"]
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_0lccp"]
 
 [node name="Character" type="CharacterBody3D" unique_id=167650114 node_paths=PackedStringArray("initial_state") groups=["Pawn"]]
 collision_layer = 4
@@ -132,7 +132,7 @@ texture_filter = 0
 texture = ExtResource("3_pl3v1")
 hframes = 16
 vframes = 8
-frame = 37
+frame = 42
 script = ExtResource("4_pl3v1")
 direction_mapping = Dictionary[Vector2, int]({
 Vector2(-1, 6.123032e-17): 2,
@@ -171,7 +171,7 @@ blackboard_plan = ExtResource("5_poh6w")
 
 [node name="WaitingForTurn" type="BTState" parent="StateMachine" unique_id=80667339]
 behavior_tree = ExtResource("5_02cod")
-blackboard_plan = SubResource("BlackboardPlan_o6sry")
+blackboard_plan = SubResource("BlackboardPlan_0lccp")
 script = ExtResource("6_ywe0l")
 
 [node name="Dead" type="LimboState" parent="StateMachine" unique_id=1110315631]

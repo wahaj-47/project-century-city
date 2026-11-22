@@ -1,5 +1,6 @@
 extends LimboState
 
+@export var target_query: GameCursorQuery
 @export var character_movement_component: CharacterMovementComponent
 @export var crosshair: Crosshair
 
@@ -22,6 +23,19 @@ func _exit() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		character_movement_component.look_at(crosshair.global_position)
+		var hit_result = target_query.find_target(agent)
+		if not hit_result.is_empty():
+			var snapped_position = _map.to_world_coords(_map.to_grid_coords(hit_result.position))
+			
+			if snapped_position.is_equal_approx(agent.global_position): return
+			
+			var path = _map.get_world_path(agent.global_position, snapped_position)
+
+			# The player_path variable exists on the top-level blackboard so it can be shared between agents
+			blackboard.top().set_var("player_path", path)
+
+			crosshair.set_location(snapped_position)
+			crosshair.draw_trail(path)
 
 	if event.is_action_pressed("interact"):
 		if crosshair.hit_result.is_empty(): return
@@ -31,6 +45,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		dispatch(&'interaction_started')
 		
 	if event.is_action_pressed("move"):
-		blackboard.set_var("path", crosshair.path)
 		dispatch(&'movement_started')
 		

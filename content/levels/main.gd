@@ -3,6 +3,7 @@ extends Node
 
 @export var map: AStarGridMap
 @export var game: SubViewport
+@export var blackboard_plan: BlackboardPlan
 
 
 func _ready() -> void:
@@ -11,6 +12,10 @@ func _ready() -> void:
 
 	var character_config = CharacterConfig.new()
 	character_config.map = map
+
+	# This blackboard is used to share data between agents
+	var blackboard = blackboard_plan.create_blackboard(self)
+	character_config.blackboard = blackboard
 
 	for node in get_tree().get_nodes_in_group("Pawn"):
 		node.initialize(character_config)

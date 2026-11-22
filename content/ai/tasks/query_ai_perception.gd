@@ -23,8 +23,7 @@ func _tick(__delta: float) -> Status:
 		return FAILURE
 
 	var query_result = ai_perception_component.has_filtered_entities(
-		func(entity) -> bool:
-			return is_instance_of(entity, target_type)
+		func(entity) -> bool: return is_instance_of(entity, target_type)
 	)
 	
 	if query_result:
