@@ -49,21 +49,18 @@ func _ready() -> void:
 	GameState.turn_started.connect(_on_turn_started)
 
 
-func _on_turn_started(p_actor_type: Constants.ActorType, turn_budget: int) -> void:
+func _on_turn_started(p_actor_type: Constants.ActorType) -> void:
 	if actor_type == p_actor_type:
 		GameState.activate(actor_type)
-		state_machine.blackboard.set_var("turn_budget", turn_budget)
 		state_machine.dispatch(&"turn_started")
 
 
-func end_turn(turn_budget):
-	GameState.end_turn(actor_type, turn_budget)
+func end_turn():
+	GameState.end_turn(actor_type)
 	state_machine.dispatch(&"turn_ended")
 
 
 func initialize(config: CharacterConfig) -> void:
-	state_machine.blackboard.set_var("map", config.map)
-
 	state_machine.initialize(self)
 	
 	# Setting the shared_blackboard to be the parent

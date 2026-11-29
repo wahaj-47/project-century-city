@@ -13,11 +13,25 @@
 [ext_resource type="Shader" uid="uid://b7oui2psui32s" path="res://addons/shaders/pixel_art_upscale.gdshader" id="11_keess"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_k5u0k"]
+var/map/name = &"map"
+var/map/type = 24
+var/map/hint = 0
+var/map/hint_string = ""
+var/turn_budget/name = &"turn_budget"
+var/turn_budget/type = 2
+var/turn_budget/value = 0
+var/turn_budget/hint = 0
+var/turn_budget/hint_string = ""
+var/player_target_position/name = &"player_target_position"
+var/player_target_position/type = 9
+var/player_target_position/value = Vector3(0, 0, 0)
+var/player_target_position/hint = 0
+var/player_target_position/hint_string = ""
 var/player_path/name = &"player_path"
 var/player_path/type = 36
 var/player_path/value = PackedVector3Array()
 var/player_path/hint = 0
-var/player_path/hint_string = "This is shared between all pawns"
+var/player_path/hint_string = ""
 
 [sub_resource type="Environment" id="Environment_r7qdr"]
 tonemap_mode = 3
@@ -76,15 +90,12 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 4, 1.657519
 [node name="Enemy" parent="Game" unique_id=460430419 instance=ExtResource("11_huvsv")]
 transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -7.450581e-09, -2.9802322e-08, 1, -4, 1.6590004, -27.999998)
 
-[node name="Enemy2" parent="Game" unique_id=1466138258 instance=ExtResource("11_huvsv")]
-transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -7.450581e-09, -2.9802322e-08, 1, 44, 1.6590004, -36)
-
 [node name="Camera" type="Camera3D" parent="Game" unique_id=2035857824]
 physics_interpolation_mode = 1
 transform = Transform3D(0.7071067, -0.6123725, 0.35355347, 2.9802322e-08, 0.5, 0.8660254, -0.7071069, -0.61237234, 0.35355335, 11.071068, 18.978027, 11.071066)
 top_level = true
 projection = 1
-size = 24.0
+size = 48.0
 far = 100.0
 script = ExtResource("8_a8xkr")
 

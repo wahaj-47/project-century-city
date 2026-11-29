@@ -6,20 +6,24 @@
 [ext_resource type="Texture2D" uid="uid://35idheau3lt8" path="res://content/assets/characters/alice/animations/a_idle.png" id="4_70i6h"]
 [ext_resource type="Script" uid="uid://b3h3o2x0wfw6" path="res://content/characters/base/states/taking_turn.gd" id="4_427j3"]
 [ext_resource type="BehaviorTree" uid="uid://dolikxcfvpjdp" path="res://content/ai/trees/enemy/taking_turn.tres" id="4_fxr07"]
-[ext_resource type="Texture2D" uid="uid://dglivhqmqjwkb" path="res://content/assets/textures/t_e_tile_highlight.png" id="5_1x61f"]
-[ext_resource type="Script" uid="uid://bxou0pid32wb4" path="res://systems/targeting/crosshair/crosshair.gd" id="5_70i6h"]
+[ext_resource type="BlackboardPlan" uid="uid://un4hu5q2ygcn" path="res://content/ai/blackboards/bb_enemy.tres" id="5_70i6h"]
 [ext_resource type="PackedScene" uid="uid://cddyxwojr5ffc" path="res://addons/ai_perception_component/ai_perception_component.tscn" id="5_tlrvp"]
 [ext_resource type="PackedScene" uid="uid://djaclpj1iufus" path="res://addons/ai_perception_component/sensors/proximity_sensor/ai_proximity_sensor.tscn" id="6_03nx6"]
+[ext_resource type="BehaviorTree" uid="uid://dggre5yudqb0" path="res://content/ai/trees/enemy/waiting_for_turn.tres" id="8_1x61f"]
 [ext_resource type="Script" uid="uid://d0hfki4nhfrjc" path="res://addons/target_query/ray_query.gd" id="8_70i6h"]
 [ext_resource type="PackedScene" uid="uid://bphepj1ut6qyu" path="res://systems/interaction_handler/interaction_handler.tscn" id="8_yeuqv"]
+[ext_resource type="PackedScene" uid="uid://cm242mtwksxk2" path="res://systems/targeting/crosshair/crosshair.tscn" id="9_dhlcg"]
+[ext_resource type="Texture2D" uid="uid://dglivhqmqjwkb" path="res://content/assets/textures/t_e_tile_highlight.png" id="10_58io4"]
 [ext_resource type="Script" uid="uid://cdooidmeswp4q" path="res://content/characters/enemy/interaction_handler.gd" id="11_k40fn"]
 [ext_resource type="Texture2D" uid="uid://bomk3a33y4apg" path="res://ui/input_action/actions/interact.tres" id="12_2e6xf"]
 [ext_resource type="PackedScene" uid="uid://i54fney8bra1" path="res://ui/input_action/input_action.tscn" id="13_xmf1p"]
 [ext_resource type="Script" uid="uid://cablgyp7f1wi8" path="res://addons/widget_component/widget.gd" id="14_0sx34"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_70i6h"]
-mapping/map = &"map"
-mapping/turn_budget = &"turn_budget"
+mapping/target = &"target"
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_a0men"]
+mapping/target = &"target"
 
 [sub_resource type="Resource" id="Resource_k5u0k"]
 script = ExtResource("8_70i6h")
@@ -44,37 +48,44 @@ metadata/_custom_type_script = "uid://cablgyp7f1wi8"
 [sub_resource type="BoxShape3D" id="BoxShape3D_tlrvp"]
 size = Vector3(40, 2.5, 40)
 
-[node name="Enemy" unique_id=167650114 groups=["Enemy"] instance=ExtResource("1_ho334")]
+[node name="Enemy" unique_id=167650114 node_paths=PackedStringArray("initial_state") groups=["Enemy"] instance=ExtResource("1_ho334")]
 script = ExtResource("2_c6xed")
 actor_type = 2
+initial_state = NodePath("StateMachine/WaitingForTurn")
 animation_library = ExtResource("3_70i6h")
 
 [node name="Sprite3D" parent="." index="0" unique_id=464599280]
 texture = ExtResource("4_70i6h")
 hframes = 12
-frame = 6
+frame = 0
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1851674912]
 libraries/ = ExtResource("3_70i6h")
 
-[node name="WaitingForTurn" parent="StateMachine" parent_id_path=PackedInt32Array(1717741298) index="0" unique_id=80667339 node_paths=PackedStringArray("interaction_handler")]
-interaction_handler = NodePath("../../InteractionHandler")
+[node name="StateMachine" parent="." index="4" unique_id=1717741298]
+blackboard_plan = ExtResource("5_70i6h")
 
-[node name="Crosshair" type="Decal" parent="StateMachine/WaitingForTurn" index="0" unique_id=1346580839]
-size = Vector3(1, 0.5, 1)
-texture_albedo = ExtResource("5_1x61f")
-modulate = Color(1, 0, 0, 1)
-script = ExtResource("5_70i6h")
-metadata/_custom_type_script = "uid://bxou0pid32wb4"
-
-[node name="Trail" type="Decal" parent="StateMachine/WaitingForTurn/Crosshair" index="0" unique_id=1310079427]
-size = Vector3(0.9, 0.5, 0.9)
-texture_albedo = ExtResource("5_1x61f")
-
-[node name="TakingTurn" type="BTState" parent="StateMachine" parent_id_path=PackedInt32Array(1717741298) index="1" unique_id=1952471274]
+[node name="TakingTurn" type="BTState" parent="StateMachine" index="1" unique_id=1952471274]
 behavior_tree = ExtResource("4_fxr07")
 blackboard_plan = SubResource("BlackboardPlan_70i6h")
 script = ExtResource("4_427j3")
+
+[node name="WaitingForTurn" type="BTState" parent="StateMachine" index="2" unique_id=238827786]
+behavior_tree = ExtResource("8_1x61f")
+blackboard_plan = SubResource("BlackboardPlan_a0men")
+
+[node name="Crosshair" parent="StateMachine/WaitingForTurn" index="0" unique_id=1721606465 instance=ExtResource("9_dhlcg")]
+unique_name_in_owner = true
+visible = false
+texture_albedo = ExtResource("10_58io4")
+modulate = Color(1, 0, 0, 1)
+
+[node name="Trail" type="Decal" parent="StateMachine/WaitingForTurn/Crosshair" index="0" unique_id=1196924385]
+visible = false
+size = Vector3(0.5, 0.5, 0.5)
+texture_albedo = ExtResource("10_58io4")
+modulate = Color(1, 0, 0, 1)
+cull_mask = 1048573
 
 [node name="InteractionAbilityComponent" parent="." index="6" unique_id=1540746576]
 range_query = SubResource("Resource_k5u0k")

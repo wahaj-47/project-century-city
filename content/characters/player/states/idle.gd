@@ -32,7 +32,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			var path = _map.get_world_path(agent.global_position, snapped_position)
 
 			# The player_path variable exists on the top-level blackboard so it can be shared between agents
+			blackboard.top().set_var("player_target_position", snapped_position)
 			blackboard.top().set_var("player_path", path)
+			blackboard.top().set_var("turn_budget", path.size())
 
 			crosshair.set_location(snapped_position)
 			crosshair.draw_trail(path)

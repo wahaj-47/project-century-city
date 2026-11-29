@@ -7,7 +7,7 @@ extends BTCondition
 
 # Display a customized name (requires @tool).
 func _generate_name() -> String:
-	return "CheckVarType"
+	return "CheckVarType: Is $" + target_var + " a " + target_type.get_global_name() + "?"
 
 
 # Called each time this task is ticked (aka executed).

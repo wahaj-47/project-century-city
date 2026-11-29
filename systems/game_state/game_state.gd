@@ -6,7 +6,7 @@ var active_enemy_count: int = 0
 ## Emitted when a turn starts
 ## [br]
 ## [code]actor: ActorType[/code] - The actor whose turn started.
-signal turn_started(actor_type: Constants.ActorType, turn_budget: int)
+signal turn_started(actor_type: Constants.ActorType)
 
 
 ## Activates an actor for their turn
@@ -26,7 +26,7 @@ func activate(actor: Constants.ActorType):
 ## [br]
 ## [code]actor: ActorType[/code] - The actor that ended the turn
 ## [code]turn_budget[/code] - Turn budget that actor used
-func end_turn(actor: Constants.ActorType, turn_budget: int = 1):
+func end_turn(actor: Constants.ActorType):
 	var enemy_count = get_tree().get_node_count_in_group("Enemy")
 
 	match actor:
@@ -35,9 +35,10 @@ func end_turn(actor: Constants.ActorType, turn_budget: int = 1):
 
 		Constants.ActorType.ENEMY:
 			active_enemy_count -= 1
+			
 			if active_enemy_count > 0:
 				return
 			
 			turn = Constants.ActorType.PLAYER
 
-	turn_started.emit(turn, turn_budget)
+	turn_started.emit(turn)

@@ -1,25 +1,220 @@
 [gd_resource type="BehaviorTree" format=3 uid="uid://dggre5yudqb0"]
 
+[ext_resource type="Script" uid="uid://c8pxvwuyp3qpg" path="res://content/ai/tasks/find_adjacent_tiles.gd" id="1_ywn64"]
+[ext_resource type="Script" uid="uid://oa7a2miol4mc" path="res://content/characters/enemy/enemy.gd" id="2_0cr07"]
+[ext_resource type="Script" uid="uid://bhin55gplo3vb" path="res://content/characters/player/player.gd" id="2_043xe"]
+[ext_resource type="Script" uid="uid://bxfpm3wglq63r" path="res://content/ai/tasks/find_target.gd" id="3_rf5to"]
+[ext_resource type="Script" uid="uid://decjy88tev0mi" path="res://content/ai/tasks/check_var_type.gd" id="4_0j0wg"]
+[ext_resource type="Script" uid="uid://cjvcqcebp01ss" path="res://content/ai/tasks/calculate_path.gd" id="4_ew4rf"]
+[ext_resource type="Script" uid="uid://bfxempo0678g" path="res://content/ai/tasks/array_intersects.gd" id="7_ywn64"]
+
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_kaqpf"]
+var/target/name = &"target"
+var/target/type = 24
+var/target/hint = 0
+var/target/hint_string = ""
+var/target_position/name = &"target_position"
+var/target_position/type = 9
+var/target_position/value = Vector3(0, 0, 0)
+var/target_position/hint = 0
+var/target_position/hint_string = ""
+var/perceived_enemy/name = &"perceived_enemy"
+var/perceived_enemy/type = 24
+var/perceived_enemy/hint = 0
+var/perceived_enemy/hint_string = ""
+var/perceived_player/name = &"perceived_player"
+var/perceived_player/type = 24
+var/perceived_player/hint = 0
+var/perceived_player/hint_string = ""
+var/path/name = &"path"
+var/path/type = 36
+var/path/value = PackedVector3Array()
+var/path/hint = 0
+var/path/hint_string = ""
+var/adjacent_tiles/name = &"adjacent_tiles"
+var/adjacent_tiles/type = 36
+var/adjacent_tiles/value = PackedVector3Array()
+var/adjacent_tiles/hint = 0
+var/adjacent_tiles/hint_string = ""
 
-[sub_resource type="BTComment" id="BTComment_gxg16"]
-custom_name = "This tree does nothing and repeats infinitely"
+[sub_resource type="BTAction" id="BTAction_uqx4t"]
+script = ExtResource("1_ywn64")
 
-[sub_resource type="BTComment" id="BTComment_aekwr"]
-custom_name = "The tree ends execution when the agent gets its turn"
+[sub_resource type="BTAction" id="BTAction_ew4rf"]
+script = ExtResource("3_rf5to")
+output_var = &"perceived_enemy"
+target_type = ExtResource("2_0cr07")
 
-[sub_resource type="BTComment" id="BTComment_ylblo"]
-custom_name = "We can run idle animations, sounds etc. here"
+[sub_resource type="BTAction" id="BTAction_rf5to"]
+script = ExtResource("3_rf5to")
+output_var = &"perceived_player"
+target_type = ExtResource("2_043xe")
 
-[sub_resource type="BTWait" id="BTWait_gxg16"]
+[sub_resource type="BTSelector" id="BTSelector_ywn64"]
+children = [SubResource("BTAction_ew4rf"), SubResource("BTAction_rf5to")]
 
-[sub_resource type="BTRepeat" id="BTRepeat_aekwr"]
-forever = true
-children = [SubResource("BTWait_gxg16")]
+[sub_resource type="BBVariant" id="BBVariant_ywn64"]
+saved_value = null
+resource_name = "<null>"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_ew4rf"]
+variable = &"perceived_enemy"
+check_type = 5
+value = SubResource("BBVariant_ywn64")
+custom_name = "BTCheckVar: Check if $perceived_enemy != null"
+
+[sub_resource type="BBVariant" id="BBVariant_ew4rf"]
+value_source = 1
+variable = &"perceived_enemy"
+resource_name = "$perceived_enemy"
+
+[sub_resource type="BTSetVar" id="BTSetVar_0j0wg"]
+variable = &"target"
+value = SubResource("BBVariant_ew4rf")
+custom_name = "BTSetVar: Set $target = $perceived_enemy"
+
+[sub_resource type="BBVariant" id="BBVariant_hruj8"]
+type = 4
+saved_value = "global_position"
+resource_name = "global_position"
+
+[sub_resource type="BBNode" id="BBNode_ew4rf"]
+value_source = 1
+variable = &"target"
+resource_name = "$target"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_0j0wg"]
+node = SubResource("BBNode_ew4rf")
+method = &"get"
+result_var = &"target_position"
+args = Array[BBVariant]([SubResource("BBVariant_hruj8")])
+custom_name = "CallMethod: Set $target_position = $target.global_position"
+
+[sub_resource type="BTAction" id="BTAction_hruj8"]
+script = ExtResource("4_ew4rf")
+budget_var = &"turn_budget"
+path_var = null
+
+[sub_resource type="BTSequence" id="BTSequence_rf5to"]
+children = [SubResource("BTCheckVar_ew4rf"), SubResource("BTSetVar_0j0wg"), SubResource("BTCallMethod_0j0wg"), SubResource("BTAction_hruj8")]
+
+[sub_resource type="BBVariant" id="BBVariant_rf5to"]
+saved_value = null
+resource_name = "<null>"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_0j0wg"]
+variable = &"target"
+value = SubResource("BBVariant_rf5to")
+custom_name = "BTCheckVar: Is $target == null?"
+
+[sub_resource type="BBVariant" id="BBVariant_043xe"]
+saved_value = null
+resource_name = "<null>"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_0cr07"]
+variable = &"perceived_player"
+check_type = 5
+value = SubResource("BBVariant_043xe")
+custom_name = "BTCheckVar: Is $perceived_player != null?"
+
+[sub_resource type="BBVariant" id="BBVariant_0j0wg"]
+value_source = 1
+variable = &"perceived_player"
+resource_name = "$perceived_player"
+
+[sub_resource type="BTSetVar" id="BTSetVar_ywn64"]
+variable = &"target"
+value = SubResource("BBVariant_0j0wg")
+custom_name = "BTSetVar: Set $target = $perceived_player"
 
 [sub_resource type="BTSequence" id="BTSequence_aekwr"]
-children = [SubResource("BTComment_gxg16"), SubResource("BTComment_aekwr"), SubResource("BTComment_ylblo"), SubResource("BTRepeat_aekwr")]
+children = [SubResource("BTCheckVar_0j0wg"), SubResource("BTCheckVar_0cr07"), SubResource("BTSetVar_ywn64")]
+
+[sub_resource type="BTSelector" id="BTSelector_ew4rf"]
+children = [SubResource("BTSequence_rf5to"), SubResource("BTSequence_aekwr")]
+
+[sub_resource type="BTSequence" id="BTSequence_0j0wg"]
+children = [SubResource("BTAction_uqx4t"), SubResource("BTSelector_ywn64"), SubResource("BTSelector_ew4rf")]
+
+[sub_resource type="BTRunLimit" id="BTRunLimit_ywn64"]
+children = [SubResource("BTSequence_0j0wg")]
+
+[sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_ywn64"]
+children = [SubResource("BTRunLimit_ywn64")]
+
+[sub_resource type="BTCondition" id="BTCondition_wg3bw"]
+script = ExtResource("4_0j0wg")
+target_var = &"target"
+target_type = ExtResource("2_043xe")
+
+[sub_resource type="BTAction" id="BTAction_ywn64"]
+script = ExtResource("7_ywn64")
+source_var = &"player_path"
+candidates_var = &"adjacent_tiles"
+output_var = &"target_position"
+
+[sub_resource type="BBVariant" id="BBVariant_uqx4t"]
+value_source = 1
+variable = &"player_target_position"
+resource_name = "$player_target_position"
+
+[sub_resource type="BTSetVar" id="BTSetVar_hruj8"]
+variable = &"target_position"
+value = SubResource("BBVariant_uqx4t")
+custom_name = "BTSetVar: Set $target_position = $player_target_position"
+
+[sub_resource type="BTSelector" id="BTSelector_a8fqk"]
+children = [SubResource("BTAction_ywn64"), SubResource("BTSetVar_hruj8")]
+
+[sub_resource type="BTAction" id="BTAction_v73jx"]
+script = ExtResource("4_ew4rf")
+to_var = &"target_position"
+budget_var = &"turn_budget"
+path_var = &"path"
+
+[sub_resource type="BTSequence" id="BTSequence_a02fq"]
+children = [SubResource("BTCondition_wg3bw"), SubResource("BTSelector_a8fqk"), SubResource("BTAction_v73jx")]
+
+[sub_resource type="BBVariant" id="BBVariant_j2cck"]
+saved_value = null
+resource_name = "<null>"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_v73jx"]
+variable = &"target"
+check_type = 5
+value = SubResource("BBVariant_j2cck")
+
+[sub_resource type="BBVariant" id="BBVariant_a8fqk"]
+value_source = 1
+variable = &"target_position"
+resource_name = "$target_position"
+
+[sub_resource type="BBNode" id="BBNode_ywn64"]
+saved_value = NodePath("StateMachine/WaitingForTurn/Crosshair")
+resource_name = "StateMachine/WaitingForTurn/Crosshair"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_uqx4t"]
+node = SubResource("BBNode_ywn64")
+method = &"set_location"
+args = Array[BBVariant]([SubResource("BBVariant_a8fqk")])
+
+[sub_resource type="BBVariant" id="BBVariant_wg3bw"]
+value_source = 1
+variable = &"path"
+resource_name = "$path"
+
+[sub_resource type="BBNode" id="BBNode_uqx4t"]
+saved_value = NodePath("StateMachine/WaitingForTurn/Crosshair")
+resource_name = "StateMachine/WaitingForTurn/Crosshair"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_hruj8"]
+node = SubResource("BBNode_uqx4t")
+method = &"draw_trail"
+args = Array[BBVariant]([SubResource("BBVariant_wg3bw")])
+
+[sub_resource type="BTSequence" id="BTSequence_ywn64"]
+children = [SubResource("BTAlwaysSucceed_ywn64"), SubResource("BTSequence_a02fq"), SubResource("BTCheckVar_v73jx"), SubResource("BTCallMethod_uqx4t"), SubResource("BTCallMethod_hruj8")]
 
 [resource]
 blackboard_plan = SubResource("BlackboardPlan_kaqpf")
-root_task = SubResource("BTSequence_aekwr")
+root_task = SubResource("BTSequence_ywn64")

@@ -12,7 +12,7 @@ func _ready() -> void:
 	assert(get_child_count() == 1, "Crosshair must have exactly one child")
 	assert(_trail != null, "Crosshair only child must be a Decal")
 
-	_trail.hide()
+	set_location(owner.global_position)
 	visibility_changed.connect(_on_visibility_changed)
 
 
@@ -20,7 +20,13 @@ func set_location(p_position: Vector3) -> void:
 	global_position = p_position
 
 
+## Draws a trail from [codeblock] path[1] - path[n-1] [/codeblock]
 func draw_trail(path: PackedVector3Array) -> void:
+	if path.size() < 2: 
+		hide()
+		return
+
+	show()
 	var n =  maxi(path.size() - 2, 0)
 	
 	for i in range(n):

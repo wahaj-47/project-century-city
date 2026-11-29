@@ -22,4 +22,4 @@ func _on_movement_finished() -> void:
 	_step += 1
 	
 	if _step < _path.size(): _actor.apply_movement(_path[_step], true, _on_movement_finished)
-	else: _actor.end_turn(_path.size() - 1)
+	else: _actor.end_turn()

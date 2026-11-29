@@ -5,8 +5,8 @@ extends BTAction
 @export var to_var: StringName
 @export var output_var: StringName
 
-var _character: Enemy
 var _map: AStarGridMap
+
 
 # Display a customized name (requires @tool).
 func _generate_name() -> String:
@@ -15,7 +15,6 @@ func _generate_name() -> String:
 
 # Called each time this task is entered.
 func _enter() -> void:
-	_character = agent as Enemy
 	_map = blackboard.get_var("map")
 
 
@@ -24,7 +23,7 @@ func _tick(_delta: float) -> Status:
 	var entity = blackboard.get_var(to_var)
 	if entity == null:
 		return FAILURE
-		
+
 	var distance = _map.distance_to(agent.global_position, entity.global_position)
 
 	blackboard.set_var(output_var, distance)

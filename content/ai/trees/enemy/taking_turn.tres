@@ -12,6 +12,15 @@
 [ext_resource type="Script" uid="uid://bhin55gplo3vb" path="res://content/characters/player/player.gd" id="8_wvqa1"]
 [ext_resource type="Script" uid="uid://dohxomvk3bge4" path="res://content/ai/tasks/move_to_actor.gd" id="11_aei7y"]
 
+[sub_resource type="BBNode" id="BBNode_xcj56"]
+saved_value = NodePath(".")
+resource_name = "."
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_l88cl"]
+node = SubResource("BBNode_xcj56")
+method = &"end_turn"
+custom_name = "End turn"
+
 [sub_resource type="BBVariant" id="BBVariant_51fsn"]
 saved_value = null
 resource_name = "<null>"
@@ -175,11 +184,6 @@ resource_name = "true"
 variable = &"can_move"
 value = SubResource("BBVariant_l88cl")
 
-[sub_resource type="BBVariant" id="BBVariant_fclhx"]
-type = 2
-saved_value = 1
-resource_name = "1"
-
 [sub_resource type="BBNode" id="BBNode_u3iaj"]
 saved_value = NodePath(".")
 resource_name = "."
@@ -187,7 +191,6 @@ resource_name = "."
 [sub_resource type="BTCallMethod" id="BTCallMethod_lcnse"]
 node = SubResource("BBNode_u3iaj")
 method = &"end_turn"
-args = Array[BBVariant]([SubResource("BBVariant_fclhx")])
 custom_name = "End turn"
 
 [sub_resource type="BTSequence" id="BTSequence_bfd7x"]
@@ -421,11 +424,6 @@ resource_name = "true"
 variable = &"can_move"
 value = SubResource("BBVariant_bfd7x")
 
-[sub_resource type="BBVariant" id="BBVariant_ql6vr"]
-type = 2
-saved_value = 1
-resource_name = "1"
-
 [sub_resource type="BBNode" id="BBNode_xq0um"]
 saved_value = NodePath(".")
 resource_name = "."
@@ -433,7 +431,6 @@ resource_name = "."
 [sub_resource type="BTCallMethod" id="BTCallMethod_dcnia"]
 node = SubResource("BBNode_xq0um")
 method = &"end_turn"
-args = Array[BBVariant]([SubResource("BBVariant_ql6vr")])
 custom_name = "End turn"
 
 [sub_resource type="BTSequence" id="BTSequence_l3nnb"]
@@ -442,7 +439,7 @@ children = [SubResource("BTSetVar_xcj56"), SubResource("BTCallMethod_dcnia")]
 
 [sub_resource type="BTSelector" id="BTSelector_i0pjc"]
 custom_name = "Select a case"
-children = [SubResource("BTSequence_bfd7x"), SubResource("BTSequence_7ba52"), SubResource("BTSequence_a2bvn"), SubResource("BTSequence_r5v5v"), SubResource("BTSequence_l3nnb")]
+children = [SubResource("BTCallMethod_l88cl"), SubResource("BTSequence_bfd7x"), SubResource("BTSequence_7ba52"), SubResource("BTSequence_a2bvn"), SubResource("BTSequence_r5v5v"), SubResource("BTSequence_l3nnb")]
 
 [resource]
 blackboard_plan = ExtResource("1_51fsn")

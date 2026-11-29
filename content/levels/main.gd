@@ -11,10 +11,10 @@ func _ready() -> void:
 	Constants.tile_size = map.cell_size.x
 
 	var character_config = CharacterConfig.new()
-	character_config.map = map
 
 	# This blackboard is used to share data between agents
 	var blackboard = blackboard_plan.create_blackboard(self)
+	blackboard.set_var('map', map)
 	character_config.blackboard = blackboard
 
 	for node in get_tree().get_nodes_in_group("Pawn"):
