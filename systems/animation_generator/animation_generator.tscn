@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6cjvjh0p6ykq"]
 
 [ext_resource type="Script" uid="uid://bcg66gyli2pmt" path="res://systems/animation_generator/animation_generator.gd" id="1_yn5jk"]
-[ext_resource type="Texture2D" uid="uid://dutf23ylykjgi" path="res://content/assets/characters/alice/animations/a_death_v2.png" id="2_w882r"]
+[ext_resource type="Texture2D" uid="uid://bv6sd666e3qjk" path="res://content/assets/characters/alice/animations/a_walk.png" id="2_yn5jk"]
 [ext_resource type="Script" uid="uid://dyynvkl7mkgfs" path="res://addons/sprite_zd/sprite_zd.gd" id="3_0am16"]
 [ext_resource type="AnimationLibrary" uid="uid://bjcjxd24txkp7" path="res://content/assets/characters/alice/al_alice.res" id="5_smtnp"]
 [ext_resource type="AnimationLibrary" uid="uid://des1rgxiectoe" path="res://content/assets/characters/jack/al_jack.res" id="6_m1pct"]
@@ -52,9 +52,8 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 script = ExtResource("1_yn5jk")
 sprite3d = NodePath("Sprite3D")
 animation_player = NodePath("AnimationPlayer")
-animation_name = &"idle"
-library_name = &"jack"
-fps = 6.0
+animation_name = &"walk"
+library_name = &"alice"
 animation_driver = NodePath("Sprite3D:frame_coords:x")
 root_motion_json = "res://content/assets/characters/payne/animations/kill-v2.json"
 root_motion_driver = NodePath("Sprite3D:root_motion")
@@ -66,10 +65,10 @@ billboard = 1
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("2_w882r")
-hframes = 42
+texture = ExtResource("2_yn5jk")
+hframes = 9
 vframes = 8
-frame = 168
+frame = 36
 script = ExtResource("3_0am16")
 direction_mapping = Dictionary[Vector2, int]({
 Vector2(-1, 6.123032e-17): 2,

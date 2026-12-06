@@ -101,7 +101,9 @@ func move(target_position: Vector3, check_collision := true, on_movement_finishe
 	var movement_tween = create_tween()
 	movement_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	movement_tween.finished.connect(_on_movement_finished)
-	movement_tween.finished.connect(on_movement_finished)
+
+	if on_movement_finished.is_valid(): movement_tween.finished.connect(on_movement_finished)
+	
 	movement_tween.tween_property(
 		owner,
 		"global_position:x",

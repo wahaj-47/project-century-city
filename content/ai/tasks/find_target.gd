@@ -9,7 +9,7 @@ var ai_perception_component: AIPerceptionComponent
 
 # Display a customized name (requires @tool).
 func _generate_name() -> String:
-	return "FindTarget: Set " + output_var + " = " + "perceived_" + target_type.get_global_name().to_lower()
+	return "FindTarget: " + "perceived_" + target_type.get_global_name().to_lower() + LimboUtility.decorate_output_var(output_var)
 
 
 # Called once during initialization.

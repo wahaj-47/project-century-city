@@ -22,11 +22,6 @@ func set_location(p_position: Vector3) -> void:
 
 ## Draws a trail from [codeblock] path[1] - path[n-1] [/codeblock]
 func draw_trail(path: PackedVector3Array) -> void:
-	if path.size() < 2: 
-		hide()
-		return
-
-	show()
 	var n =  maxi(path.size() - 2, 0)
 	
 	for i in range(n):

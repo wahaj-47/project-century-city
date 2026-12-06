@@ -1,0 +1,269 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://dggre5yudqb0"]
+
+[ext_resource type="Script" uid="uid://c8pxvwuyp3qpg" path="res://content/ai/tasks/find_adjacent_tiles.gd" id="1_s3liu"]
+[ext_resource type="Script" uid="uid://bfxempo0678g" path="res://content/ai/tasks/array_intersects.gd" id="2_v6ge1"]
+[ext_resource type="Script" uid="uid://cjvcqcebp01ss" path="res://content/ai/tasks/calculate_path.gd" id="3_j4frf"]
+[ext_resource type="Script" uid="uid://bxfpm3wglq63r" path="res://content/ai/tasks/find_target.gd" id="4_o7maa"]
+[ext_resource type="Script" uid="uid://oa7a2miol4mc" path="res://content/characters/enemy/enemy.gd" id="5_ckooq"]
+[ext_resource type="Script" uid="uid://bhin55gplo3vb" path="res://content/characters/player/player.gd" id="6_lmijs"]
+[ext_resource type="Script" uid="uid://cufbmhrar5qv1" path="res://content/ai/tasks/find_distance.gd" id="7_pvgca"]
+[ext_resource type="Script" uid="uid://v2vgeqog7ej3" path="res://content/ai/tasks/check_array_size.gd" id="8_d4kha"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_kaqpf"]
+var/target/name = &"target"
+var/target/type = 24
+var/target/hint = 0
+var/target/hint_string = ""
+var/path/name = &"path"
+var/path/type = 36
+var/path/value = PackedVector3Array()
+var/path/hint = 0
+var/path/hint_string = ""
+var/distance_to_player/name = &"distance_to_player"
+var/distance_to_player/type = 2
+var/distance_to_player/value = 0
+var/distance_to_player/hint = 0
+var/distance_to_player/hint_string = ""
+var/chasing/name = &"chasing"
+var/chasing/type = 1
+var/chasing/value = false
+var/chasing/hint = 0
+var/chasing/hint_string = ""
+var/target_position/name = &"target_position"
+var/target_position/type = 9
+var/target_position/value = Vector3(0, 0, 0)
+var/target_position/hint = 0
+var/target_position/hint_string = ""
+var/adjacent_tiles/name = &"adjacent_tiles"
+var/adjacent_tiles/type = 36
+var/adjacent_tiles/value = PackedVector3Array()
+var/adjacent_tiles/hint = 0
+var/adjacent_tiles/hint_string = ""
+var/player_position/name = &"player_position"
+var/player_position/type = 9
+var/player_position/value = Vector3(0, 0, 0)
+var/player_position/hint = 0
+var/player_position/hint_string = ""
+var/distance_to_player_target_position/name = &"distance_to_player_target_position"
+var/distance_to_player_target_position/type = 2
+var/distance_to_player_target_position/value = 0
+var/distance_to_player_target_position/hint = 0
+var/distance_to_player_target_position/hint_string = ""
+
+[sub_resource type="BTAction" id="BTAction_uqx4t"]
+script = ExtResource("1_s3liu")
+
+[sub_resource type="BTAction" id="BTAction_ywn64"]
+script = ExtResource("2_v6ge1")
+source_var = &"player_path"
+candidates_var = &"adjacent_tiles"
+output_var = &"target_position"
+
+[sub_resource type="BBInt" id="BBInt_a8fqk"]
+value_source = 1
+variable = &"turn_budget"
+resource_name = "$turn_budget"
+
+[sub_resource type="BTAction" id="BTAction_j2cck"]
+script = ExtResource("3_j4frf")
+to_var = &"target_position"
+budget_var = SubResource("BBInt_a8fqk")
+path_var = &"path"
+
+[sub_resource type="BTSequence" id="BTSequence_0j0wg"]
+children = [SubResource("BTAction_uqx4t"), SubResource("BTAction_ywn64"), SubResource("BTAction_j2cck")]
+
+[sub_resource type="BTAction" id="BTAction_ew4rf"]
+script = ExtResource("4_o7maa")
+output_var = &"target"
+target_type = ExtResource("5_ckooq")
+
+[sub_resource type="BBVariant" id="BBVariant_hruj8"]
+type = 21
+saved_value = &"global_position"
+resource_name = "global_position"
+
+[sub_resource type="BBNode" id="BBNode_ew4rf"]
+value_source = 1
+variable = &"target"
+resource_name = "$target"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_0j0wg"]
+node = SubResource("BBNode_ew4rf")
+method = &"get"
+result_var = &"target_position"
+args = Array[BBVariant]([SubResource("BBVariant_hruj8")])
+
+[sub_resource type="BBInt" id="BBInt_uqx4t"]
+saved_value = 4
+resource_name = "4"
+
+[sub_resource type="BTAction" id="BTAction_wg3bw"]
+script = ExtResource("3_j4frf")
+to_var = &"target_position"
+budget_var = SubResource("BBInt_uqx4t")
+path_var = &"path"
+
+[sub_resource type="BTSequence" id="BTSequence_ywn64"]
+children = [SubResource("BTAction_ew4rf"), SubResource("BTCallMethod_0j0wg"), SubResource("BTAction_wg3bw")]
+
+[sub_resource type="BTAction" id="BTAction_rf5to"]
+script = ExtResource("4_o7maa")
+output_var = &"target"
+target_type = ExtResource("6_lmijs")
+
+[sub_resource type="BBVariant" id="BBVariant_ywn64"]
+type = 21
+saved_value = &"global_position"
+resource_name = "global_position"
+
+[sub_resource type="BBNode" id="BBNode_hruj8"]
+value_source = 1
+variable = &"target"
+resource_name = "$target"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_a8fqk"]
+node = SubResource("BBNode_hruj8")
+method = &"get"
+result_var = &"player_position"
+args = Array[BBVariant]([SubResource("BBVariant_ywn64")])
+
+[sub_resource type="BTAction" id="BTAction_hruj8"]
+script = ExtResource("7_pvgca")
+to_var = &"player_position"
+output_var = &"distance_to_player"
+
+[sub_resource type="BTAction" id="BTAction_a8fqk"]
+script = ExtResource("7_pvgca")
+to_var = &"player_target_position"
+output_var = &"distance_to_player_target_position"
+
+[sub_resource type="BBVariant" id="BBVariant_v73jx"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_uqx4t"]
+variable = &"chasing"
+value = SubResource("BBVariant_v73jx")
+
+[sub_resource type="BBVariant" id="BBVariant_j2cck"]
+value_source = 1
+variable = &"distance_to_player"
+resource_name = "$distance_to_player"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_v73jx"]
+variable = &"distance_to_player_target_position"
+check_type = 3
+value = SubResource("BBVariant_j2cck")
+
+[sub_resource type="BTSelector" id="BTSelector_uqx4t"]
+children = [SubResource("BTCheckVar_uqx4t"), SubResource("BTCheckVar_v73jx")]
+
+[sub_resource type="BBVariant" id="BBVariant_uqx4t"]
+value_source = 1
+variable = &"player_target_position"
+resource_name = "$player_target_position"
+
+[sub_resource type="BTSetVar" id="BTSetVar_hruj8"]
+variable = &"target_position"
+value = SubResource("BBVariant_uqx4t")
+custom_name = "BTSetVar: Set $target_position = $player_target_position"
+
+[sub_resource type="BBInt" id="BBInt_hruj8"]
+value_source = 1
+variable = &"turn_budget"
+resource_name = "$turn_budget"
+
+[sub_resource type="BTAction" id="BTAction_v73jx"]
+script = ExtResource("3_j4frf")
+to_var = &"target_position"
+budget_var = SubResource("BBInt_hruj8")
+path_var = &"path"
+
+[sub_resource type="BTSequence" id="BTSequence_aekwr"]
+custom_name = "Sequence: Player in range"
+children = [SubResource("BTAction_rf5to"), SubResource("BTCallMethod_a8fqk"), SubResource("BTAction_hruj8"), SubResource("BTAction_a8fqk"), SubResource("BTSelector_uqx4t"), SubResource("BTSetVar_hruj8"), SubResource("BTAction_v73jx")]
+
+[sub_resource type="BTSelector" id="BTSelector_wg3bw"]
+children = [SubResource("BTSequence_0j0wg"), SubResource("BTSequence_ywn64"), SubResource("BTSequence_aekwr")]
+
+[sub_resource type="BBVariant" id="BBVariant_a8fqk"]
+value_source = 1
+variable = &"target_position"
+resource_name = "$target_position"
+
+[sub_resource type="BBNode" id="BBNode_ywn64"]
+saved_value = NodePath("StateMachine/Planning/Crosshair")
+resource_name = "StateMachine/Planning/Crosshair"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_uqx4t"]
+node = SubResource("BBNode_ywn64")
+method = &"set_location"
+args = Array[BBVariant]([SubResource("BBVariant_a8fqk")])
+
+[sub_resource type="BBVariant" id="BBVariant_wg3bw"]
+value_source = 1
+variable = &"path"
+resource_name = "$path"
+
+[sub_resource type="BBNode" id="BBNode_uqx4t"]
+saved_value = NodePath("StateMachine/Planning/Crosshair")
+resource_name = "StateMachine/Planning/Crosshair"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_hruj8"]
+node = SubResource("BBNode_uqx4t")
+method = &"draw_trail"
+args = Array[BBVariant]([SubResource("BBVariant_wg3bw")])
+
+[sub_resource type="BBInt" id="BBInt_kidfw"]
+saved_value = 2
+resource_name = "2"
+
+[sub_resource type="BTCondition" id="BTCondition_ywn64"]
+script = ExtResource("8_d4kha")
+variable = &"path"
+check_type = 4
+value = SubResource("BBInt_kidfw")
+
+[sub_resource type="BBNode" id="BBNode_v488p"]
+saved_value = NodePath("StateMachine/Planning/Crosshair")
+resource_name = "StateMachine/Planning/Crosshair"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_baj1m"]
+node = SubResource("BBNode_v488p")
+method = &"show"
+
+[sub_resource type="BTSequence" id="BTSequence_hruj8"]
+custom_name = "Compute path and draw"
+children = [SubResource("BTCallMethod_uqx4t"), SubResource("BTCallMethod_hruj8"), SubResource("BTCondition_ywn64"), SubResource("BTCallMethod_baj1m")]
+
+[sub_resource type="BTSequence" id="BTSequence_uqx4t"]
+children = [SubResource("BTSelector_wg3bw"), SubResource("BTSequence_hruj8")]
+
+[sub_resource type="BBNode" id="BBNode_5qucb"]
+saved_value = NodePath("StateMachine/Planning/Crosshair")
+resource_name = "StateMachine/Planning/Crosshair"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_63akv"]
+node = SubResource("BBNode_5qucb")
+method = &"hide"
+
+[sub_resource type="BBVariant" id="BBVariant_s3liu"]
+type = 28
+saved_value = []
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_v6ge1"]
+variable = &"path"
+value = SubResource("BBVariant_s3liu")
+
+[sub_resource type="BTSequence" id="BTSequence_a8fqk"]
+children = [SubResource("BTCallMethod_63akv"), SubResource("BTSetVar_v6ge1")]
+
+[sub_resource type="BTSelector" id="BTSelector_j2cck"]
+children = [SubResource("BTSequence_uqx4t"), SubResource("BTSequence_a8fqk")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_kaqpf")
+root_task = SubResource("BTSelector_j2cck")

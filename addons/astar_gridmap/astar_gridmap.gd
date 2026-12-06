@@ -6,6 +6,7 @@ extends GridMap
 
 @export var region: Rect2i = Rect2i(0, 0, 0, 0)
 @export var diagonal_mode: AStarGrid2D.DiagonalMode = AStarGrid2D.DIAGONAL_MODE_NEVER
+@export var heuristic: AStarGrid2D.Heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
 @export var solids: Array[String] = []
 
 @export_custom(PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_READ_ONLY)
@@ -77,6 +78,8 @@ func build_astar_grid() -> void:
 	astar_grid.region = region
 	astar_grid.cell_size = Vector2(cell_size.x, cell_size.z)
 	astar_grid.diagonal_mode = diagonal_mode
+	astar_grid.default_compute_heuristic = heuristic
+	# astar_grid.default_estimate_heuristic = heuristic
 	astar_grid.update()
 
 	for cell in solid_cells:

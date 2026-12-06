@@ -3,7 +3,6 @@ class_name Character
 extends CharacterBody3D
 
 @onready var state_machine: LimboHSM = $StateMachine
-@onready var waiting_for_turn_state: LimboState = $StateMachine/WaitingForTurn
 @onready var dead_state: LimboState = $StateMachine/Dead
 
 @onready var character_movement_component: CharacterMovementComponent = $CharacterMovementComponent
@@ -47,17 +46,32 @@ func _ready() -> void:
 	camera = get_viewport().get_camera_3d()
 
 	GameState.turn_started.connect(_on_turn_started)
+	GameState.turn_committed.connect(_on_turn_committed)
+	GameState.turn_ended.connect(_on_turn_ended)
 
 
 func _on_turn_started(p_actor_type: Constants.ActorType) -> void:
-	if actor_type == p_actor_type:
-		GameState.activate(actor_type)
+	if actor_type == p_actor_type: 
+		print(name, ": Turn started")
 		state_machine.dispatch(&"turn_started")
+
+
+func _on_turn_committed(p_actor_type: Constants.ActorType) -> void:
+	if actor_type == p_actor_type: print(name, ": Turn committed")
+
+
+func _on_turn_ended(p_actor_type: Constants.ActorType) -> void:
+	if actor_type == p_actor_type: 
+		print(name, ": Turn ended")
+		state_machine.dispatch(&"turn_ended")
+
+
+func commit_turn():
+	GameState.commit_turn(actor_type)
 
 
 func end_turn():
 	GameState.end_turn(actor_type)
-	state_machine.dispatch(&"turn_ended")
 
 
 func initialize(config: CharacterConfig) -> void:
@@ -84,9 +98,6 @@ func _process(_delta: float) -> void:
 
 
 func destroy() -> void:
-	character_movement_component.enabled = false
-	interaction_ability_component.enabled = false
-	collision.disabled = true
 	pending_kill = true
 
 

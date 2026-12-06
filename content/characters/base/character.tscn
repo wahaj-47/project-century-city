@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cfwvtk7xp87g2"]
 
 [ext_resource type="Script" uid="uid://bch5a2bgcfig7" path="res://content/characters/base/character.gd" id="1_hdr8e"]
-[ext_resource type="AnimationLibrary" uid="uid://des1rgxiectoe" path="res://content/assets/characters/jack/al_jack.res" id="2_0lccp"]
-[ext_resource type="Texture2D" uid="uid://dedrdghc734cx" path="res://content/assets/characters/jack/animations/a_idle.png" id="3_pl3v1"]
+[ext_resource type="AnimationLibrary" uid="uid://bjcjxd24txkp7" path="res://content/assets/characters/alice/al_alice.res" id="2_mvwxy"]
+[ext_resource type="Texture2D" uid="uid://35idheau3lt8" path="res://content/assets/characters/alice/animations/a_idle.png" id="3_hdr8e"]
 [ext_resource type="Script" uid="uid://dyynvkl7mkgfs" path="res://addons/sprite_zd/sprite_zd.gd" id="4_pl3v1"]
 [ext_resource type="Script" uid="uid://ija8f7imerwt" path="res://content/characters/base/states/dead.gd" id="7_pl3v1"]
 [ext_resource type="PackedScene" uid="uid://tcekxxtds6u8" path="res://systems/character_movement_component/character_movement_component.tscn" id="7_wgs5b"]
@@ -26,7 +26,7 @@ animation = &"kill_v1"
 animation = &"kill_v2"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_poh6w"]
-graph_offset = Vector2(-509.35083, 53.160126)
+graph_offset = Vector2(-629.3508, 34.160126)
 nodes/output/position = Vector2(240, 260)
 nodes/Transition/node = SubResource("AnimationNodeTransition_0lccp")
 nodes/Transition/position = Vector2(60, 200)
@@ -97,6 +97,7 @@ graph_offset = Vector2(-77, -32)
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ywe0l"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_svoki"]
+graph_offset = Vector2(-286, 23)
 nodes/output/position = Vector2(500, 80)
 nodes/Locomotion/node = SubResource("AnimationNodeStateMachine_02cod")
 nodes/Locomotion/position = Vector2(20, 80)
@@ -110,12 +111,11 @@ node_connections = [&"output", 0, &"Slot", &"Slot", 0, &"Locomotion", &"Slot", 1
 margin = 0.0
 height = 2.5
 
-[node name="Character" type="CharacterBody3D" unique_id=167650114 node_paths=PackedStringArray("initial_state") groups=["Pawn"]]
+[node name="Character" type="CharacterBody3D" unique_id=167650114 groups=["Pawn"]]
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_hdr8e")
-initial_state = NodePath("")
-animation_library = ExtResource("2_0lccp")
+animation_library = ExtResource("2_mvwxy")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=464599280 groups=["Snapped"]]
 layers = 2
@@ -124,10 +124,10 @@ pixel_size = 0.0416667
 billboard = 1
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("3_pl3v1")
-hframes = 16
+texture = ExtResource("3_hdr8e")
+hframes = 12
 vframes = 8
-frame = 45
+frame = 10
 script = ExtResource("4_pl3v1")
 direction_mapping = Dictionary[Vector2, int]({
 Vector2(-1, 6.123032e-17): 2,
@@ -141,14 +141,14 @@ Vector2(1, -1.8369095e-16): 6
 })
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1851674912]
-libraries/ = ExtResource("2_0lccp")
+libraries/ = ExtResource("2_mvwxy")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1142802512]
 tree_root = SubResource("AnimationNodeBlendTree_svoki")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Locomotion/death/Transition/current_state = ""
-parameters/Locomotion/death/Transition/transition_request = "death_v1"
+parameters/Locomotion/death/Transition/transition_request = "death_v2"
 parameters/Locomotion/death/Transition/current_index = -1
 parameters/Slot/active = false
 parameters/Slot/internal_active = false
@@ -167,8 +167,8 @@ shape = SubResource("CapsuleShape3D_yo2jm")
 script = ExtResource("7_pl3v1")
 
 [node name="CharacterMovementComponent" parent="." unique_id=137649720 instance=ExtResource("7_wgs5b")]
-move_speed = 6
-rotate_speed = 10
+move_speed = 9
+rotate_speed = 6
 
 [node name="InteractionAbilityComponent" parent="." unique_id=1540746576 instance=ExtResource("8_2n0q0")]
 

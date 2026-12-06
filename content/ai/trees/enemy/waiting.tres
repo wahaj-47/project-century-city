@@ -1,0 +1,71 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://da6gd2cub5ppi"]
+
+[ext_resource type="Script" uid="uid://decjy88tev0mi" path="res://content/ai/tasks/check_var_type.gd" id="1_7vyfr"]
+[ext_resource type="Script" uid="uid://bhin55gplo3vb" path="res://content/characters/player/player.gd" id="2_yboou"]
+[ext_resource type="Script" uid="uid://oa7a2miol4mc" path="res://content/characters/enemy/enemy.gd" id="3_r8ep8"]
+[ext_resource type="Script" uid="uid://v2vgeqog7ej3" path="res://content/ai/tasks/check_array_size.gd" id="3_wnp7a"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_ibjbq"]
+var/target/name = &"target"
+var/target/type = 24
+var/target/hint = 0
+var/target/hint_string = ""
+var/path/name = &"path"
+var/path/type = 36
+var/path/value = PackedVector3Array()
+var/path/hint = 0
+var/path/hint_string = ""
+var/chasing/name = &"chasing"
+var/chasing/type = 1
+var/chasing/value = false
+var/chasing/hint = 0
+var/chasing/hint_string = ""
+
+[sub_resource type="BTCondition" id="BTCondition_r8ep8"]
+script = ExtResource("1_7vyfr")
+target_var = &"target"
+target_type = ExtResource("2_yboou")
+
+[sub_resource type="BBInt" id="BBInt_68rgh"]
+saved_value = 0
+resource_name = "0"
+
+[sub_resource type="BTCondition" id="BTCondition_fanlj"]
+script = ExtResource("3_wnp7a")
+variable = &"path"
+check_type = 5
+value = SubResource("BBInt_68rgh")
+
+[sub_resource type="BBVariant" id="BBVariant_wnp7a"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTSetVar" id="BTSetVar_68rgh"]
+variable = &"chasing"
+value = SubResource("BBVariant_wnp7a")
+
+[sub_resource type="BTSequence" id="BTSequence_wnp7a"]
+children = [SubResource("BTCondition_r8ep8"), SubResource("BTCondition_fanlj"), SubResource("BTSetVar_68rgh")]
+
+[sub_resource type="BTCondition" id="BTCondition_wnp7a"]
+script = ExtResource("1_7vyfr")
+target_var = &"target"
+target_type = ExtResource("3_r8ep8")
+
+[sub_resource type="BTConsolePrint" id="BTConsolePrint_wnp7a"]
+text = "Target is enemy"
+
+[sub_resource type="BTSequence" id="BTSequence_68rgh"]
+children = [SubResource("BTCondition_wnp7a"), SubResource("BTConsolePrint_wnp7a")]
+
+[sub_resource type="BTSelector" id="BTSelector_68rgh"]
+children = [SubResource("BTSequence_wnp7a"), SubResource("BTSequence_68rgh")]
+
+[sub_resource type="BTRepeat" id="BTRepeat_wnp7a"]
+abort_on_failure = true
+children = [SubResource("BTSelector_68rgh")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_ibjbq")
+root_task = SubResource("BTRepeat_wnp7a")
