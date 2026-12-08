@@ -104,9 +104,12 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 4, 1.657519
 [node name="Enemy" parent="Game" unique_id=460430419 instance=ExtResource("11_huvsv")]
 transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -7.450581e-09, -2.9802322e-08, 1, -4, 1.6590004, -27.999998)
 
+[node name="Enemy2" parent="Game" unique_id=1661633602 instance=ExtResource("11_huvsv")]
+transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -7.450581e-09, -2.9802322e-08, 1, 12, 1.6590004, -44)
+
 [node name="Camera" type="Camera3D" parent="Game" unique_id=2035857824]
 physics_interpolation_mode = 1
-transform = Transform3D(0.7071067, -0.6123725, 0.35355347, 2.9802322e-08, 0.5, 0.8660254, -0.7071069, -0.61237234, 0.35355335, 11.071068, 18.978027, 11.071066)
+transform = Transform3D(0.7071067, -0.6123725, 0.35355347, 2.9802322e-08, 0.50000006, 0.8660254, -0.7071069, -0.61237234, 0.3535534, 11.071068, 18.978027, 11.071066)
 top_level = true
 projection = 1
 size = 48.0

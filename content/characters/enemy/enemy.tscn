@@ -2,10 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://cfwvtk7xp87g2" path="res://content/characters/base/character.tscn" id="1_ho334"]
 [ext_resource type="Script" uid="uid://oa7a2miol4mc" path="res://content/characters/enemy/enemy.gd" id="2_c6xed"]
+[ext_resource type="Script" uid="uid://b28qbkhojh4l8" path="res://content/characters/base/states/debug.gd" id="4_1x61f"]
 [ext_resource type="BehaviorTree" uid="uid://dolikxcfvpjdp" path="res://content/ai/trees/enemy/executing.tres" id="4_fxr07"]
 [ext_resource type="PackedScene" uid="uid://cddyxwojr5ffc" path="res://addons/ai_perception_component/ai_perception_component.tscn" id="5_tlrvp"]
 [ext_resource type="PackedScene" uid="uid://djaclpj1iufus" path="res://addons/ai_perception_component/sensors/proximity_sensor/ai_proximity_sensor.tscn" id="6_03nx6"]
-[ext_resource type="BehaviorTree" uid="uid://da6gd2cub5ppi" path="res://content/ai/trees/enemy/waiting.tres" id="6_70i6h"]
+[ext_resource type="BehaviorTree" uid="uid://da6gd2cub5ppi" path="res://content/ai/trees/enemy/validating.tres" id="6_70i6h"]
 [ext_resource type="BehaviorTree" uid="uid://dggre5yudqb0" path="res://content/ai/trees/enemy/planning.tres" id="8_1x61f"]
 [ext_resource type="Script" uid="uid://d0hfki4nhfrjc" path="res://addons/target_query/ray_query.gd" id="8_70i6h"]
 [ext_resource type="PackedScene" uid="uid://bphepj1ut6qyu" path="res://systems/interaction_handler/interaction_handler.tscn" id="8_yeuqv"]
@@ -83,7 +84,7 @@ actor_type = 2
 initial_state = NodePath("StateMachine/Planning")
 
 [node name="Sprite3D" parent="." index="0" unique_id=464599280]
-frame = 9
+frame = 8
 
 [node name="StateMachine" parent="." index="4" unique_id=1717741298]
 blackboard_plan = SubResource("BlackboardPlan_70i6h")
@@ -91,6 +92,7 @@ blackboard_plan = SubResource("BlackboardPlan_70i6h")
 [node name="Planning" type="BTState" parent="StateMachine" index="1" unique_id=238827786]
 behavior_tree = ExtResource("8_1x61f")
 blackboard_plan = SubResource("BlackboardPlan_a0men")
+script = ExtResource("4_1x61f")
 
 [node name="Crosshair" parent="StateMachine/Planning" index="0" unique_id=1721606465 instance=ExtResource("9_dhlcg")]
 unique_name_in_owner = true
@@ -105,13 +107,19 @@ texture_albedo = ExtResource("10_58io4")
 modulate = Color(1, 0, 0, 1)
 cull_mask = 1048573
 
-[node name="Waiting" type="BTState" parent="StateMachine" index="2" unique_id=1530990801]
+[node name="Validating" type="BTState" parent="StateMachine" index="2" unique_id=1530990801]
 behavior_tree = ExtResource("6_70i6h")
+success_event = &"wait"
 blackboard_plan = SubResource("BlackboardPlan_1x61f")
+script = ExtResource("4_1x61f")
 
 [node name="Executing" type="BTState" parent="StateMachine" index="3" unique_id=1952471274]
 behavior_tree = ExtResource("4_fxr07")
 blackboard_plan = SubResource("BlackboardPlan_dhlcg")
+script = ExtResource("4_1x61f")
+
+[node name="Waiting" type="LimboState" parent="StateMachine" index="4" unique_id=1688312103]
+script = ExtResource("4_1x61f")
 
 [node name="InteractionAbilityComponent" parent="." index="6" unique_id=1540746576]
 range_query = SubResource("Resource_k5u0k")

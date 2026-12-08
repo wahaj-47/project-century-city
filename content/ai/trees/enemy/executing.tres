@@ -181,18 +181,8 @@ resource_name = "<null>"
 variable = &"chasing"
 value = SubResource("BBVariant_l88cl")
 
-[sub_resource type="BBNode" id="BBNode_u3iaj"]
-saved_value = NodePath(".")
-resource_name = "."
-
-[sub_resource type="BTCallMethod" id="BTCallMethod_lcnse"]
-node = SubResource("BBNode_u3iaj")
-method = &"end_turn"
-custom_name = "End turn"
-
 [sub_resource type="BTSequence" id="BTSequence_bfd7x"]
-custom_name = "Kill target"
-children = [SubResource("BTCheckVar_wvqa1"), SubResource("BTCallMethod_51fsn"), SubResource("BTAction_u3iaj"), SubResource("BTCheckVar_aei7y"), SubResource("BTAction_aei7y"), SubResource("BTCheckVar_lcnse"), SubResource("BTParallel_lcnse"), SubResource("BTRandomSelector_u3iaj"), SubResource("BTSetVar_l88cl"), SubResource("BTSetVar_xvwg3"), SubResource("BTCallMethod_lcnse")]
+children = [SubResource("BTCheckVar_wvqa1"), SubResource("BTCallMethod_51fsn"), SubResource("BTAction_u3iaj"), SubResource("BTCheckVar_aei7y"), SubResource("BTAction_aei7y"), SubResource("BTCheckVar_lcnse"), SubResource("BTParallel_lcnse"), SubResource("BTRandomSelector_u3iaj"), SubResource("BTSetVar_l88cl"), SubResource("BTSetVar_xvwg3")]
 
 [sub_resource type="BBInt" id="BBInt_wvqa1"]
 saved_value = 0
@@ -204,7 +194,7 @@ variable = &"path"
 check_type = 5
 value = SubResource("BBInt_wvqa1")
 
-[sub_resource type="BTAction" id="BTAction_wvqa1"]
+[sub_resource type="BTAction" id="BTAction_aw40q"]
 script = ExtResource("9_7au1m")
 path_var = &"path"
 
@@ -218,24 +208,22 @@ variable = &"path"
 value = SubResource("BBVariant_2hpo5")
 
 [sub_resource type="BTSequence" id="BTSequence_yqhoj"]
-children = [SubResource("BTCondition_51fsn"), SubResource("BTAction_wvqa1"), SubResource("BTSetVar_51fsn")]
+children = [SubResource("BTCondition_51fsn"), SubResource("BTAction_aw40q"), SubResource("BTSetVar_51fsn")]
 
-[sub_resource type="BBNode" id="BBNode_xq0um"]
+[sub_resource type="BBNode" id="BBNode_aw40q"]
 saved_value = NodePath(".")
 resource_name = "."
 
-[sub_resource type="BTCallMethod" id="BTCallMethod_dcnia"]
-node = SubResource("BBNode_xq0um")
+[sub_resource type="BTCallMethod" id="BTCallMethod_rvmmb"]
+node = SubResource("BBNode_aw40q")
 method = &"end_turn"
-custom_name = "End turn"
 
 [sub_resource type="BTSequence" id="BTSequence_l3nnb"]
-custom_name = "No action possible"
-children = [SubResource("BTCallMethod_dcnia")]
+children = [SubResource("BTCallMethod_rvmmb")]
 
-[sub_resource type="BTSelector" id="BTSelector_i0pjc"]
+[sub_resource type="BTSelector" id="BTSelector_aw40q"]
 children = [SubResource("BTSequence_bfd7x"), SubResource("BTSequence_yqhoj"), SubResource("BTSequence_l3nnb")]
 
 [resource]
 blackboard_plan = SubResource("BlackboardPlan_u3iaj")
-root_task = SubResource("BTSelector_i0pjc")
+root_task = SubResource("BTSelector_aw40q")

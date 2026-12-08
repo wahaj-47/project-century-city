@@ -18,9 +18,11 @@ config/icon="res://icon.svg"
 [autoload]
 
 ControllerIcons="*uid://bjxviqoil0hkw"
-GameState="*uid://c021lnpkanwdr"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 Constants="*uid://1alj84tcurmm"
+Events="*uid://bdlddw4d0wjf6"
+GameState="*uid://c021lnpkanwdr"
+KillResolver="*uid://bsusd6m04gxie"
 GameplayCueManager="*uid://cynxdrhar0urb"
 
 [debug_draw_3d]

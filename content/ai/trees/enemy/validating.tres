@@ -1,0 +1,114 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://da6gd2cub5ppi"]
+
+[ext_resource type="Script" uid="uid://decjy88tev0mi" path="res://content/ai/tasks/check_var_type.gd" id="1_liql8"]
+[ext_resource type="Script" uid="uid://bhin55gplo3vb" path="res://content/characters/player/player.gd" id="2_gml65"]
+[ext_resource type="Script" uid="uid://v2vgeqog7ej3" path="res://content/ai/tasks/check_array_size.gd" id="3_0f1a7"]
+[ext_resource type="Script" uid="uid://oa7a2miol4mc" path="res://content/characters/enemy/enemy.gd" id="4_fiq4t"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_ibjbq"]
+var/target/name = &"target"
+var/target/type = 24
+var/target/hint = 0
+var/target/hint_string = ""
+var/path/name = &"path"
+var/path/type = 36
+var/path/value = PackedVector3Array()
+var/path/hint = 0
+var/path/hint_string = ""
+var/chasing/name = &"chasing"
+var/chasing/type = 1
+var/chasing/value = false
+var/chasing/hint = 0
+var/chasing/hint_string = ""
+var/kill_request_accepted/name = &"kill_request_accepted"
+var/kill_request_accepted/type = 1
+var/kill_request_accepted/value = true
+var/kill_request_accepted/hint = 0
+var/kill_request_accepted/hint_string = ""
+
+[sub_resource type="BTCondition" id="BTCondition_r8ep8"]
+script = ExtResource("1_liql8")
+target_var = &"target"
+target_type = ExtResource("2_gml65")
+
+[sub_resource type="BBInt" id="BBInt_68rgh"]
+saved_value = 0
+resource_name = "0"
+
+[sub_resource type="BTCondition" id="BTCondition_fanlj"]
+script = ExtResource("3_0f1a7")
+variable = &"path"
+check_type = 5
+value = SubResource("BBInt_68rgh")
+
+[sub_resource type="BBVariant" id="BBVariant_wnp7a"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTSetVar" id="BTSetVar_68rgh"]
+variable = &"chasing"
+value = SubResource("BBVariant_wnp7a")
+
+[sub_resource type="BTSequence" id="BTSequence_wnp7a"]
+children = [SubResource("BTCondition_r8ep8"), SubResource("BTCondition_fanlj"), SubResource("BTSetVar_68rgh")]
+
+[sub_resource type="BTCondition" id="BTCondition_wnp7a"]
+script = ExtResource("1_liql8")
+target_var = &"target"
+target_type = ExtResource("4_fiq4t")
+
+[sub_resource type="BTRandomWait" id="BTRandomWait_wnp7a"]
+min_duration = 0.0
+max_duration = 0.5
+
+[sub_resource type="BBVariant" id="BBVariant_68rgh"]
+value_source = 1
+variable = &"target"
+resource_name = "$target"
+
+[sub_resource type="BBNode" id="BBNode_fanlj"]
+saved_value = NodePath(".")
+resource_name = "."
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_hdw3y"]
+node = SubResource("BBNode_fanlj")
+method = &"request_kill"
+result_var = &"kill_request_accepted"
+args = Array[BBVariant]([SubResource("BBVariant_68rgh")])
+
+[sub_resource type="BBVariant" id="BBVariant_fanlj"]
+type = 1
+saved_value = false
+resource_name = "false"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_hdw3y"]
+variable = &"kill_request_accepted"
+value = SubResource("BBVariant_fanlj")
+
+[sub_resource type="BBVariant" id="BBVariant_hdw3y"]
+type = 28
+saved_value = []
+resource_name = "<null>"
+
+[sub_resource type="BTSetVar" id="BTSetVar_37fhd"]
+variable = &"path"
+value = SubResource("BBVariant_hdw3y")
+
+[sub_resource type="BTSequence" id="BTSequence_68rgh"]
+children = [SubResource("BTCondition_wnp7a"), SubResource("BTRandomWait_wnp7a"), SubResource("BTCallMethod_hdw3y"), SubResource("BTCheckVar_hdw3y"), SubResource("BTSetVar_37fhd")]
+
+[sub_resource type="BTConsolePrint" id="BTConsolePrint_wnp7a"]
+text = "Target: %s"
+bb_format_parameters = PackedStringArray("target")
+_enabled = false
+
+[sub_resource type="BTSequence" id="BTSequence_fanlj"]
+children = [SubResource("BTConsolePrint_wnp7a")]
+
+[sub_resource type="BTSelector" id="BTSelector_68rgh"]
+children = [SubResource("BTSequence_wnp7a"), SubResource("BTSequence_68rgh"), SubResource("BTSequence_fanlj")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_ibjbq")
+root_task = SubResource("BTSelector_68rgh")

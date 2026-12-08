@@ -27,7 +27,8 @@ func _tick(_delta: float) -> Status:
 	if path_var.is_empty(): return FAILURE
 	if _path.is_empty(): return FAILURE
 
-	if _step < _path.size() and _character.is_moving: return RUNNING
+	if _step < _path.size() or _character.is_moving: 
+		return RUNNING
 
 	return SUCCESS
 

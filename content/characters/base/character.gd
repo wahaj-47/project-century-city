@@ -45,32 +45,28 @@ func _ready() -> void:
 	_update_animation_player()
 	camera = get_viewport().get_camera_3d()
 
-	GameState.turn_started.connect(_on_turn_started)
-	GameState.turn_committed.connect(_on_turn_committed)
-	GameState.turn_ended.connect(_on_turn_ended)
+	Events.turn_started.connect(_on_turn_started)
+	Events.turn_committed.connect(_on_turn_committed)
+	Events.turn_ended.connect(_on_turn_ended)
 
 
-func _on_turn_started(p_actor_type: Constants.ActorType) -> void:
-	if actor_type == p_actor_type: 
-		print(name, ": Turn started")
-		state_machine.dispatch(&"turn_started")
+func _on_turn_started(_p_actor_type: Constants.ActorType) -> void:
+	pass
 
 
-func _on_turn_committed(p_actor_type: Constants.ActorType) -> void:
-	if actor_type == p_actor_type: print(name, ": Turn committed")
+func _on_turn_committed(_p_actor_type: Constants.ActorType) -> void:
+	pass
 
-
-func _on_turn_ended(p_actor_type: Constants.ActorType) -> void:
-	if actor_type == p_actor_type: 
-		print(name, ": Turn ended")
-		state_machine.dispatch(&"turn_ended")
+func _on_turn_ended(_p_actor_type: Constants.ActorType) -> void:
+	pass
 
 
 func commit_turn():
-	GameState.commit_turn(actor_type)
+	Events.emit_signal("turn_committed", actor_type)
 
 
 func end_turn():
+	print(name, " ending turn")
 	GameState.end_turn(actor_type)
 
 

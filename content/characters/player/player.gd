@@ -11,10 +11,16 @@ extends Character
 
 
 func _ready() -> void:
-	state_machine.add_transition(waiting_state, planning_state, &'turn_started')
+	state_machine.add_transition(waiting_state, planning_state, &'plan')
 	state_machine.add_transition(planning_state, moving_state, &'movement_started')
 	state_machine.add_transition(moving_state, waiting_state, &'movement_ended')
 	state_machine.add_transition(planning_state, interacting_state, &'interaction_started')
 	state_machine.add_transition(interacting_state, planning_state, &'interaction_ended')
 
 	super._ready()
+
+
+func _on_turn_started(p_actor_type: Constants.ActorType) -> void:
+	if p_actor_type != actor_type: return
+
+	state_machine.dispatch(&"plan")

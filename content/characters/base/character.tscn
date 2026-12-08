@@ -127,7 +127,7 @@ texture_filter = 0
 texture = ExtResource("3_hdr8e")
 hframes = 12
 vframes = 8
-frame = 10
+frame = 7
 script = ExtResource("4_pl3v1")
 direction_mapping = Dictionary[Vector2, int]({
 Vector2(-1, 6.123032e-17): 2,
