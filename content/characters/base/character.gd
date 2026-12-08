@@ -94,6 +94,9 @@ func _process(_delta: float) -> void:
 
 
 func destroy() -> void:
+	character_movement_component.enabled = false
+	interaction_ability_component.enabled = false
+	collision.disabled = true
 	pending_kill = true
 
 

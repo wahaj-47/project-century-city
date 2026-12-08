@@ -84,7 +84,7 @@ actor_type = 2
 initial_state = NodePath("StateMachine/Planning")
 
 [node name="Sprite3D" parent="." index="0" unique_id=464599280]
-frame = 8
+frame = 3
 
 [node name="StateMachine" parent="." index="4" unique_id=1717741298]
 blackboard_plan = SubResource("BlackboardPlan_70i6h")
