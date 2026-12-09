@@ -127,7 +127,7 @@ texture_filter = 0
 texture = ExtResource("3_hdr8e")
 hframes = 12
 vframes = 8
-frame = 7
+frame = 4
 script = ExtResource("4_pl3v1")
 direction_mapping = Dictionary[Vector2, int]({
 Vector2(-1, 6.123032e-17): 2,
@@ -167,10 +167,12 @@ shape = SubResource("CapsuleShape3D_yo2jm")
 script = ExtResource("7_pl3v1")
 
 [node name="CharacterMovementComponent" parent="." unique_id=137649720 instance=ExtResource("7_wgs5b")]
+unique_name_in_owner = true
 move_speed = 9
 rotate_speed = 6
 
 [node name="InteractionAbilityComponent" parent="." unique_id=1540746576 instance=ExtResource("8_2n0q0")]
+unique_name_in_owner = true
 
 [node name="PickupAbilityComponent" parent="." unique_id=1454045157 instance=ExtResource("8_2n0q0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)

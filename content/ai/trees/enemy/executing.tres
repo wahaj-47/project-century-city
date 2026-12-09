@@ -164,6 +164,15 @@ children = [SubResource("BTAction_lcnse"), SubResource("BTCallMethod_tcw1t")]
 custom_name = "Play random animation"
 children = [SubResource("BTParallel_xcj56")]
 
+[sub_resource type="BBNode" id="BBNode_rvmmb"]
+value_source = 1
+variable = &"target"
+resource_name = "$target"
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_rso26"]
+node = SubResource("BBNode_rvmmb")
+method = &"destroy"
+
 [sub_resource type="BBVariant" id="BBVariant_xcj56"]
 saved_value = null
 resource_name = "<null>"
@@ -182,7 +191,7 @@ variable = &"chasing"
 value = SubResource("BBVariant_l88cl")
 
 [sub_resource type="BTSequence" id="BTSequence_bfd7x"]
-children = [SubResource("BTCheckVar_wvqa1"), SubResource("BTCallMethod_51fsn"), SubResource("BTAction_u3iaj"), SubResource("BTCheckVar_aei7y"), SubResource("BTAction_aei7y"), SubResource("BTCheckVar_lcnse"), SubResource("BTParallel_lcnse"), SubResource("BTRandomSelector_u3iaj"), SubResource("BTSetVar_l88cl"), SubResource("BTSetVar_xvwg3")]
+children = [SubResource("BTCheckVar_wvqa1"), SubResource("BTCallMethod_51fsn"), SubResource("BTAction_u3iaj"), SubResource("BTCheckVar_aei7y"), SubResource("BTAction_aei7y"), SubResource("BTCheckVar_lcnse"), SubResource("BTParallel_lcnse"), SubResource("BTRandomSelector_u3iaj"), SubResource("BTCallMethod_rso26"), SubResource("BTSetVar_l88cl"), SubResource("BTSetVar_xvwg3")]
 
 [sub_resource type="BBInt" id="BBInt_wvqa1"]
 saved_value = 0

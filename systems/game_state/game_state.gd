@@ -4,7 +4,7 @@ var turn: Constants.ActorType = Constants.ActorType.PLAYER:
 	set(v):
 		turn = v
 		Events.emit_signal("turn_started", turn)
-		
+
 var active_enemy_count: int = 0
 
 
@@ -15,7 +15,7 @@ var active_enemy_count: int = 0
 ## This is used to track how many actors are active
 func activate(actor: Constants.ActorType):
 	if actor != Constants.ActorType.ENEMY: return
-	
+
 	active_enemy_count += 1
 
 

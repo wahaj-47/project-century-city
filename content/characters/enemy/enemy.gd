@@ -15,7 +15,12 @@ func _ready() -> void:
 	state_machine.add_transition(planning_state, validating_state, &'validate')
 	state_machine.add_transition(waiting_state, executing_state, &'execute')
 	state_machine.add_transition(waiting_state, planning_state, &'plan')
-	state_machine.add_transition(state_machine.ANYSTATE, waiting_state, &"wait")
+	state_machine.add_transition(state_machine.ANYSTATE, waiting_state, &"wait", func() -> bool: return not pending_kill)
+
+	state_machine.active_state_changed.connect(
+		func(current, previous) -> void:
+			print(name, ": State Change: ", previous, " => ", current)
+	)
 
 	super._ready()
 
@@ -33,8 +38,8 @@ func _on_turn_committed(p_actor_type: Constants.ActorType) -> void:
 
 
 func end_turn():
-	super.end_turn()
 	state_machine.dispatch(&"wait")
+	super.end_turn()
 
 
 func get_ai_perception_component() -> AIPerceptionComponent:

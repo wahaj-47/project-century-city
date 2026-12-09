@@ -19,18 +19,18 @@ extends CharacterBody3D
 		animation_library = value
 		_update_animation_player()
 
+var pending_kill: bool = false:
+	set(value):
+		if pending_kill == value: return
+		pending_kill = value
+		if pending_kill: state_machine.dispatch(&"destroyed")
+
 # Animation variables
 var is_moving: bool:
 	get:
 		if Engine.is_editor_hint(): return false
 		if character_movement_component == null: return false
 		return character_movement_component.is_moving
-
-var pending_kill: bool = false:
-	set(value):
-		if pending_kill == value: return
-		pending_kill = value
-		if pending_kill: state_machine.dispatch(&"destroyed")
 
 var dead: bool = false
 
@@ -66,13 +66,12 @@ func commit_turn():
 
 
 func end_turn():
-	print(name, " ending turn")
-	GameState.end_turn(actor_type)
+	GameState.call_deferred("end_turn", actor_type)
 
 
 func initialize(config: CharacterConfig) -> void:
 	state_machine.initialize(self)
-	
+
 	# Setting the shared_blackboard to be the parent
 	# It is instantiated in main.gd and passed down to all pawns via character_config
 	state_machine.blackboard.set_parent(config.blackboard)
@@ -94,9 +93,6 @@ func _process(_delta: float) -> void:
 
 
 func destroy() -> void:
-	character_movement_component.enabled = false
-	interaction_ability_component.enabled = false
-	collision.disabled = true
 	pending_kill = true
 
 
@@ -112,8 +108,24 @@ func get_character_movement_component() -> CharacterMovementComponent:
 	return character_movement_component
 
 
+func enable_movement() -> void:
+	character_movement_component.enabled = true
+
+
+func disable_movement() -> void:
+	character_movement_component.enabled = false
+
+
 func get_interaction_ability_component() -> InteractionAbilityComponent:
 	return interaction_ability_component
+
+
+func enable_interaction() -> void:
+	interaction_ability_component.enabled = true
+
+
+func disable_interaction() -> void:
+	interaction_ability_component.enabled = false
 
 
 func die(animation_name: StringName) ->  void:
@@ -143,7 +155,7 @@ func _update_animation_player() -> void:
 		return
 
 	print("Updating animation player")
-		
+
 	if animation_player.has_animation_library(""):
 		animation_player.remove_animation_library("")
 
